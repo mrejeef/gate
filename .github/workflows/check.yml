@@ -1,10 +1,24 @@
 name: VPN Gate Node Check
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '0 */2 * * *' # 每 2 小时自动运行一次 (UTC 时间 00:00, 02:00, 04:00 ...)
-
+    # 每 12 小时运行一次：UTC 00:37 和 12:37（北京时间 08:37 和 20:37）
+    - cron: '37 */12 * * *'
+  workflow_dispatch:
+    inputs:
+      max_nodes:
+        description: '最多检测多少个节点（0 = 全部）'
+        required: false
+        default: '0'
+      concurrency:
+        description: '并发数（建议 16–32）'
+        required: false
+        default: '32'
+      timeout:
+        description: '单节点检测超时（秒）'
+        required: false
+        default: '25'
+  
 permissions:
   contents: read
   pages: write
